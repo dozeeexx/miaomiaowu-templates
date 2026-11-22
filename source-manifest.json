@@ -44,8 +44,8 @@
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1579273,
-    "sha256": "001013505978274d1b1566d2a57df9c79f656263f2322fc86242d7ae8485e440",
+    "bytes": 1579440,
+    "sha256": "dfcb778ba29186560b062544b0f34c0d1ea8d34d70ff675449df9196fd60b841",
     "ok": true
   },
   {
