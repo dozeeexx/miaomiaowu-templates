@@ -1245,6 +1245,7 @@
     "gemini.gstatic.com": "🤖 AI",
     "geminiweb-pa.clients.google.com": "🤖 AI",
     "geminiweb-pa.clients6.google.com": "🤖 AI",
+    "gemma.ai": "🤖 AI",
     "generativeai.google": "🤖 AI",
     "generativelanguage.googleapis.com": "🤖 AI",
     "gerritcodereview.com": "🌐 Google",
@@ -3403,6 +3404,7 @@
     "probe.gemini.google": "🤖 AI",
     "probe.gemini.google.com": "🤖 AI",
     "probe.gemini.gstatic.com": "🤖 AI",
+    "probe.gemma.ai": "🤖 AI",
     "probe.generativeai.google": "🤖 AI",
     "probe.generativelanguage.googleapis.com": "🤖 AI",
     "probe.gerritcodereview.com": "🌐 Google",
@@ -5726,7 +5728,7 @@
       "🧩 自定义1"
     ]
   ],
-  "overlap_count": 526,
+  "overlap_count": 528,
   "overlap_examples": [
     {
       "domain": "ai.google.dev",
