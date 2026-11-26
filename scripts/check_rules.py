@@ -1,6 +1,7 @@
 """Check current templates, protected routes and changes to known classifications."""
 from pathlib import Path
 from itertools import combinations
+from ipaddress import collapse_addresses, ip_address, ip_network
 import argparse
 import fnmatch
 import json
@@ -144,6 +145,29 @@ elif not args.accept_routing_changes:
 core = os.environ['MIHOMO_BINARY']
 with tempfile.TemporaryDirectory(prefix='mmw-check-') as temp:
     home = Path(temp)
+    # A domain regression cannot detect a changed or truncated IP provider.
+    classical_networks = []
+    for rule in lines(RULE_ROOT / 'compat' / 'cn-ip.list'):
+        kind, cidr = rule.split(',')
+        network = ip_network(cidr)
+        assert kind == ('IP-CIDR' if network.version == 4 else 'IP-CIDR6'), f'Invalid cn-ip rule: {rule}'
+        classical_networks.append(network)
+    dump = home / 'cn-ip.txt'
+    subprocess.run([core, 'convert-ruleset', 'ipcidr', 'mrs', str(RULE_ROOT / 'mihomo' / 'cn-ip.mrs'), str(dump)], check=True)
+    mrs_networks = [ip_network(cidr) for cidr in lines(dump)]
+    for version in (4, 6):
+        classical = list(collapse_addresses(n for n in classical_networks if n.version == version))
+        mrs = list(collapse_addresses(n for n in mrs_networks if n.version == version))
+        assert classical == mrs, f'cn-ip IPv{version} coverage differs between MRS and classical'
+
+    mainland = ('223.5.5.5', '119.29.29.29', '114.114.114.114', '2400:3200::1', '2402:4e00::')
+    outside_mainland = ('8.8.8.8', '1.1.1.1', '2001:4860:4860::8888', '2606:4700:4700::1111',
+                        '91.108.4.1', '108.177.125.188', '1.34.0.0', '168.95.1.1', '2001:de4::101')
+    for expected, samples in ((True, mainland), (False, outside_mainland)):
+        for sample in samples:
+            address = ip_address(sample)
+            assert any(address in n for n in classical_networks) == expected, f'Unexpected cn-ip membership: {sample}'
+
     for file in files:
         text = file.read_text(encoding='utf-8')
         text = text.replace('proxies: null', 'proxies:\n  - name: "验证节点"\n    type: socks5\n    server: 127.0.0.1\n    port: 49198')
@@ -173,4 +197,4 @@ report = {'protected_checks': len(checks), 'domain_winners': winners,
           'limits': 'Finite roots/subdomain regression; new dependencies still need connection logs.'}
 args.audit_output.parent.mkdir(parents=True, exist_ok=True)
 args.audit_output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-print(f'{len(checks)} protected routes, {len(winners)} audit hosts, both Mihomo templates passed.')
+print(f'{len(checks)} protected routes, {len(winners)} audit hosts, {len(mainland) + len(outside_mainland)} cn-ip checks, both Mihomo templates passed.')

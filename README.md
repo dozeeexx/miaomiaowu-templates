@@ -134,7 +134,7 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 
 ### 分类与上游来源
 
-公共规则主要读取 HenryChiao 聚合后的文本，在本仓库清理、合并并生成两种格式；并非客户端直接请求每个底层项目。以下为 Henry 文档的来源说明与本模板的采用情况（2026-10-04）：
+本仓库清理、合并公共规则，再发布桌面和小火箭使用的两种格式。下表沿用 2026-10-04 核对的 Henry 分类来源，并单列 Telegram 和大陆 IP 的实际来源。
 
 表中 BM7 = [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，Meta = [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)。
 
@@ -153,12 +153,12 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 | 🍎 Apple 分组（`apple-proxy`） | BM7、Elysian-Realme/FuGfConfig | Apple Developer、TestFlight、部分 Apple 海外服务 |
 | 大陆域名直连（`domestic`） | cn：felixonmars/dnsmasq-china-list；apple-cn：felixonmars、SukkaW；microsoft-cn：Meta；games-cn：BM7、Meta | 大陆网站、Apple/Microsoft 大陆子集、收录的游戏/下载直连域名 |
 | 普通 Microsoft/Apple 直连（`vendor-direct`） | microsoft、apple：BM7、Meta | 普通微软/苹果域名；专门分类先匹配 |
-| 大陆 IP 直连（`cn-ip`） | NobyDa/geoip，经 Henry `cncidr` 导出为 `ipcidr/cn.list` | 未被更早规则分类的大陆目的 IP |
+| 大陆 IP 直连（`cn-ip`） | 直接读取 0x2E/someip 的 `cidr.txt`。IPv4 来自 17mon 与 metowolf，IPv6 来自 gaoyifan | 直接访问 IP 或域名未命中前序规则时，目的 IP 在大陆表中即直连 |
 | FCM IP → Google | BM7、Meta，经 Henry `googlefcm` 集合导出 | 精确推送 IP 补充；FCM 域名由 Google 集合覆盖 |
 | 🧩 自定义1、🔖 自定义2 | 本仓库个人维护，非 Henry 来源 | 预测市场专用规则、个人网站例外；自用域名清单不在本文展示 |
 | 🎯 节点选择、⚡ 自动选择、🧭 兜底 | 模板策略逻辑，无独立上游规则集合 | 出口选择、测速、未分类流量 |
 
-上游“示例范围”不等于所有请求最终归该组；本模板会清理共享规则并按前述优先级决定归属。具体下载 URL、快照校验值见 [source-manifest.json](source-manifest.json)。大陆 IP 的导出对应关系也已核对 Henry 的 [构建脚本](https://github.com/HenryChiao/MIHOMO_YAMLS/blob/main/.github/workflows/Merge_ruleset.yml)。
+表中示例按前述优先级匹配。各来源的下载地址与快照校验值可在仓库内查阅，大陆 IP 的底层来源由上游构建脚本列出。[本仓库来源清单](source-manifest.json) · [someip 构建脚本](https://github.com/0x2E/someip/blob/main/build.sh)
 
 ## 导入与使用
 
@@ -181,22 +181,20 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 
 ### 小火箭：选对下发路径
 
-妙妙屋当前源码有两条不同的路径。公开界面中的 Shadowrocket 按钮使用第一条；VPS 实际版本和手机最终响应仍需核对。
+妙妙屋 v0.10.1 的 **Shadowrocket** 按钮生成 `t=clash-to-shadowrocket` 链接。使用 Dailyxhj 时选这个链接。[界面实现](https://github.com/iluobei/miaomiaowu/blob/v0.10.1/miaomiaowu/src/routes/subscription.index.tsx#L111) · [服务端处理](https://github.com/iluobei/miaomiaowu/blob/v0.10.1/internal/handler/subscription.go#L848)
 
 | 请求类型 | 实际输出 | Reality 节点使用建议 |
 |---|---|---|
 | `t=clash-to-shadowrocket` | Clash YAML；绕过原生 conf 节点转换器 | 优先使用 Dailyxhj；在小火箭**配置**页右上角 `+` 添加订阅链接，再更新并使用配置 |
-| `t=shadowrocket` | `[General]`、`[Proxy]` 等原生完整配置 | proxyparser v0.2.9 丢失 Reality 公钥与 short-id，当前不要用于 Reality 节点 |
-| `t=auto` | 按请求 User-Agent 选择类型 | Shadowrocket UA 在当前源码中选到 `shadowrocket`；请明确使用第一条类型 |
-| `t=uri` | 纯节点分享链接列表 | 同版本离线测试保留 Reality 参数；备用节点导入，不带本仓库分组/规则 |
+| `t=shadowrocket` | `[General]`、`[Proxy]` 等原生完整配置 | Reality 参数取决于 VPS 搭载的 proxyparser 版本，见下方对照 |
+| `t=auto` | 按请求 User-Agent 选择类型 | v0.10.1 收到 Shadowrocket UA 时会选择原生配置 |
+| `t=uri` | 纯节点分享链接列表 | 用作备用节点导入。proxyparser v0.2.9 的 URI 输出通过了 Reality 参数检查 |
 
 小火箭[支持导入含节点的 Clash YAML](https://github.com/LOWERTOP/Shadowrocket#配置文件)。使用兼容版可以保留原有两份模板，无需先修改 VPS 转换器。不要将 DailyClash 的 MRS 版拿来替代：妙妙屋该路径会将 MRS 地址后缀改成 `.yaml`，而本仓库公共产物是 MRS 与 classical 文本，没有对应的 `.yaml` 规则文件。
 
-2026-10-04 固定版本离线复现：12 个虚构 VLESS Reality 节点在 V3 展开后均保留参数；原生完整配置的公钥、short-id 均保留 0/12；URI 输出的 UUID、服务器、端口、SNI、指纹、flow、公钥、short-id 均通过 12/12 对比。较新 v0.3.0 的同一原生输出函数也未发现 Reality 参数处理，因此不能仅凭升级版本号认定修好。这里没有 iOS 实机导入或握手验证。
+原生配置离线测试使用 12 个虚构 VLESS Reality 节点。proxyparser v0.2.9 丢失了全部节点的公钥和 short-id。2026-11-26 复测妙妙屋 v0.10.1 搭载的 v0.4.6，12 个节点均保留了公钥、short-id、SNI、指纹和 Vision 参数。[妙妙屋固定的依赖版本](https://github.com/iluobei/miaomiaowu/blob/v0.10.1/go.mod) · [v0.4.6 的转换实现](https://github.com/MMWOrg/mmwX-plugins/blob/7fa45b4a2aa3c768ebd989f762fb0298ccd5a59a/proxyparser/substore/shadowrocket_template.go#L467)
 
-部署时应检查**手机实际请求类型与响应**，不能只检查服务器上生成的 YAML 文件：响应需是 YAML、Reality 字段完整、16 个分组及 18 个规则集有效，再在 iOS 测连接与分组切换。若已使用第一条且字段完整，原生转换器的缺陷不代表当前订阅受影响。小火箭解析 DNS、规则集刷新等行为仍以客户端为准。
-
-路径依据：[妙妙屋请求分支](https://github.com/iluobei/miaomiaowu/blob/c56d147af351ed1f0006073f08999764b9d66075/internal/handler/subscription.go#L795)、[界面链接类型](https://github.com/iluobei/miaomiaowu/blob/c56d147af351ed1f0006073f08999764b9d66075/miaomiaowu/src/routes/subscription.index.tsx#L102)、[有缺陷的 v0.2.9 转换器](https://github.com/MMWOrg/mmwX-plugins/blob/ab5e17ea22a2b430621a6b0c1da5cd8ed6a25871/proxyparser/substore/shadowrocket_template.go)。升级服务后重新核对，勿使用旧结论代替响应检查。
+使用推荐链接时，核对手机实际收到的 YAML 是否有完整的 Reality 参数、16 个分组和 18 个规则集。随后在 iOS 上实际连接一个节点、切换分组，并检查远程规则是否已刷新。
 
 ### FCM 跟随 Google
 
@@ -265,6 +263,8 @@ DOMAIN-SUFFIX,example.invalid
 
 客户端必须运行且能下载；GitHub 排队、Raw 缓存可能延迟。公共仓库长期无活动时 GitHub 可能停用定时工作流，维护时检查 [Actions](https://github.com/dozeeexx/miaomiaowu-templates/actions/workflows/rules.yml) 是否启用、最近一次刷新是否成功。
 
+定时和手动刷新在发布步骤之后检查大陆 IP 上游最近一次成功的定时构建。超过 7 天没有成功记录时，Actions 会标红 `Check mainland IP upstream activity`，当天已通过验证的规则仍可使用。即使地址表内容相同，只要上游按时完成构建，检查就会通过。[上游构建记录](https://github.com/0x2E/someip/actions/workflows/build.yml)
+
 小火箭远程规则刷新由客户端及实际导入结果控制，不应假定直接继承 Mihomo 的 `interval`。仓库更新不代表 iOS 已拉取，需要检查客户端设置。
 
 #### 防止自动更新改变已知分流
@@ -272,7 +272,8 @@ DOMAIN-SUFFIX,example.invalid
 更新在临时目录生成全部公共产物，先通过以下检查，再覆盖仓库文件：
 
 - 85 个重要域名的受保护分类（含 Play、FCM、APNs 和 QQ 的样例）。
-- 当前 5,599 个根域、代表子域及个人/内联样例的分类回归。
+- 根域、代表子域及个人/内联样例的分类回归，实际数量随规则更新。
+- 大陆 IP 的 MRS 与 classical 文本覆盖相同的 IPv4、IPv6 地址。14 个样例验证大陆公共 DNS 命中、Google 和 Telegram 专用 IP 以及台湾运营商样例均排除在大陆表外。
 - 新出现的跨代理分组交集类型。
 - 两份模板分组与路由一致、兜底与 FCM 策略正确、Play DNS 跟随 Google、个人 DNS 优先级，以及 Mihomo 配置检查。
 
@@ -286,7 +287,7 @@ DOMAIN-SUFFIX,example.invalid
 | 公共来源中的过宽规则/补充主机 | `policy.json` 的 `remove_by_set` / `add_by_set` | 使用**合并前来源名**，如 `youtube`、`apple`；域名源格式中 `+.example.com` 表示后缀，`api.example.com` 表示精确主机 |
 | 共享基础设施后缀过滤 | `policy.json` 的 `shared_suffixes` | 会影响全部域名源；只在确认确属共享时改 |
 | 同策略集合合并 | `policy.json` 的 `merged_sets` | 同时同步两份模板的 provider、路由和有关 DNS 引用；不要跨优先级合并 |
-| 上游地址 | `source-manifest.json` | 保持已有 `domain/…list`、`ipcidr/…list` 的标识和纯文本格式；bytes/sha256 由刷新脚本更新 |
+| 上游地址 | `source-manifest.json` | 保留来源标识和纯文本格式。刷新脚本填写 bytes/sha256。更换大陆 IP 上游时也要同步 `.github/workflows/rules.yml` 的构建记录地址 |
 | 分组、路由、DNS | `templates/` 下两份 YAML | 分组与 rules 块同步；保留当前引号与结构供检查脚本读取。两版 provider 格式、DNS 不完全相同 |
 | 重要域名的预期分类 | `checks.json` | 只有明确想改变该域名策略时才改预期；新增样例也放这里 |
 | 已核对的分类变化 | 运行下面的维护命令或工作流 | 由脚本生成 `routing-audit.json`，不要随意手改基线 |
@@ -332,9 +333,11 @@ python scripts/refresh_rules.py --accept-routing-changes # 接受已审核的上
 
 ### 当前验证记录
 
+2026-11-26 更换大陆 IP 源后，Mihomo v1.19.32 反解的 MRS 与小火箭文本覆盖完全一致。用 v1.19.34 隔离运行两份配置，每份均通过 170 次分流与节点切换、28 次跟随全局节点切换和 30 次 DNS 检查。大陆公共 DNS 样例直连，台湾 HiNet 与 TWNIC 的地址样例进入兜底。
+
 2026-10-04，Mihomo v1.19.32：
 
-- 两份展开配置通过；各 16 组、37 条顶层规则、18 个 provider，当前各加载 132,659 条规则。
+- 两份展开配置均通过，各有 16 组、37 条顶层规则、18 个 provider，当时各加载 132,659 条规则。
 - 85 个受保护域名、5,599 个分类审计样例通过；Play 精确例外修正旧行为，其他已有样例分类未变。
 - 两份配置各通过 157 次本地路由/节点切换验证、28 次服务分组跟随全局节点切换验证和 30 次 DNS/Fake-IP 验证，含图标名称、Play 域族、国内字体、AI、YouTube 的正反例。
 - 实际刷新脚本验证了 32 份公共产物一致，并保留模板、个人文件和模拟的未来个人新增内容。

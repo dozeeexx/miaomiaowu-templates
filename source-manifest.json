@@ -141,9 +141,9 @@
   },
   {
     "name": "ipcidr/cn.list",
-    "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/ipcidr/cn.list",
-    "bytes": 327904,
-    "sha256": "04c58416979d969de6af27afc171703a73987be4203a514888f9a073361ce90f",
+    "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
+    "bytes": 166571,
+    "sha256": "1b7d22dd9388922c717357a98d9bb7b3c3d9a4f317df002e005bd2387f4d9352",
     "ok": true
   },
   {
