@@ -65,8 +65,8 @@
   {
     "name": "domain/microsoft.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/microsoft.list",
-    "bytes": 14020,
-    "sha256": "71e1a15298d52cc44163232d94ff72728515ed8826bb69f074337952b0786873",
+    "bytes": 14058,
+    "sha256": "62d04cbf1855a14560b8a7f5f1268af92468ebe0e02e21011d38563b1afd3495",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 167409,
-    "sha256": "69507fac5f664c4d817485ad1ea9aa2dc453537ff4a4348f346ed4b0b76a3b47",
+    "bytes": 166628,
+    "sha256": "f5af24638bbb2fb0f5c5ffed2ee9a54f941f5cc77912d5f81ad02736915ad801",
     "ok": true
   },
   {
