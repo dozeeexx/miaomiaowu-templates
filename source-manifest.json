@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 166628,
-    "sha256": "f5af24638bbb2fb0f5c5ffed2ee9a54f941f5cc77912d5f81ad02736915ad801",
+    "bytes": 166609,
+    "sha256": "94f57005b30d88ae1ee65b148884ddc386e5cff48f83819d41cf407dc574a4bc",
     "ok": true
   },
   {
