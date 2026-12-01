@@ -3,7 +3,7 @@
     "name": "domain/apple-cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/apple-cn.list",
     "bytes": 4483,
-    "sha256": "bb71eeca1d9f5b2a0e96a5ab71f8af1c72f27c17550af6dbcd8dbeecfc631b86",
+    "sha256": "77bbaad91ceb6af06c526bcedcc0aa6c6829180d2c9c03c7642f3d6bdc2b2ecd",
     "ok": true
   },
   {
@@ -17,7 +17,7 @@
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
     "bytes": 4883,
-    "sha256": "b7db3d71ea95d38958b7a157590b51276a56ec83a5c225982a41dad8a75b983d",
+    "sha256": "ecd8fa33eeae50a8f777d2ab4cacb92ae594cb614de8e0124313775282080568",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 166647,
-    "sha256": "d4bb13f9474e63faa8775e58dffebed0ba5f4b515020db2fd09104e55200c53e",
+    "bytes": 166515,
+    "sha256": "28e255ed5685613e6f64f685f00d20cde441f90fc780e6f5cca335d7f16a0c0a",
     "ok": true
   },
   {

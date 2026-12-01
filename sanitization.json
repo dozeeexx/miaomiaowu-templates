@@ -1,15 +1,5 @@
 [
   {
-    "set": "apple-cn",
-    "line": "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
-    "reason": "Upstream attribution marker, not a service domain"
-  },
-  {
-    "set": "ai",
-    "line": "7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
-    "reason": "Upstream attribution marker, not a service domain"
-  },
-  {
     "set": "ai",
     "line": "+.auth0.com",
     "reason": "Shared CDN / infrastructure suffix is not exclusive to this service"
