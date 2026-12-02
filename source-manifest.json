@@ -58,8 +58,8 @@
   {
     "name": "domain/gits.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/gits.list",
-    "bytes": 2130,
-    "sha256": "3d7efd3630d957cbe2e9f5635382e8e62081eef0b23ed5694916ecba72e36023",
+    "bytes": 2153,
+    "sha256": "fc9d467359c6d2f3afaef1ee0cbe16db5e57c3d843f0f5db780975dd11607d15",
     "ok": true
   },
   {
@@ -79,8 +79,8 @@
   {
     "name": "domain/apple.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/apple.list",
-    "bytes": 31074,
-    "sha256": "06d949a0d0a95b704d32d5a9411a12263cc9d08960bcb93309c119803de0af31",
+    "bytes": 30997,
+    "sha256": "a14064e3b8906a50e4bc03cb24632cd6fe801cc50a6d81ac37c855e167919c8f",
     "ok": true
   },
   {
