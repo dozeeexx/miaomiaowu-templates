@@ -1,5 +1,5 @@
 {
-  "protected_checks": 85,
+  "protected_checks": 87,
   "domain_winners": {
     "0emm.com": "🌐 Google",
     "1-courier.push.apple.com": "DIRECT",
@@ -56,10 +56,12 @@
     "ai.azure.com": "🤖 AI",
     "ai.com": "🤖 AI",
     "ai.google.dev": "🤖 AI",
+    "ai.meta.com": "🤖 AI",
     "ai.studio": "🤖 AI",
     "aicode.googleapis.com": "🤖 AI",
     "aicoin.com": "💰 加密货币",
     "aida.googleapis.com": "🤖 AI",
+    "aidemos.meta.com": "🤖 AI",
     "aimoon.com": "💰 加密货币",
     "airhorn.solutions": "💬 海外社交",
     "airhornbot.com": "💬 海外社交",
@@ -1947,7 +1949,7 @@
     "liveperson.net": "🤖 AI",
     "liverail.com": "💬 海外社交",
     "liverail.tv": "💬 海外社交",
-    "llama.com": "💬 海外社交",
+    "llama.com": "🤖 AI",
     "lmstudio.ai": "🤖 AI",
     "lnstagram-help.com": "💬 海外社交",
     "loanscan.io": "💰 加密货币",
@@ -2317,10 +2319,12 @@
     "probe.agentclientprotocol.com": "🤖 AI",
     "probe.ai.azure.com": "🤖 AI",
     "probe.ai.com": "🤖 AI",
+    "probe.ai.meta.com": "🤖 AI",
     "probe.ai.studio": "🤖 AI",
     "probe.aicode.googleapis.com": "🤖 AI",
     "probe.aicoin.com": "💰 加密货币",
     "probe.aida.googleapis.com": "🤖 AI",
+    "probe.aidemos.meta.com": "🤖 AI",
     "probe.aimoon.com": "💰 加密货币",
     "probe.airhorn.solutions": "💬 海外社交",
     "probe.airhornbot.com": "💬 海外社交",
@@ -4083,7 +4087,7 @@
     "probe.liveperson.net": "🤖 AI",
     "probe.liverail.com": "💬 海外社交",
     "probe.liverail.tv": "💬 海外社交",
-    "probe.llama.com": "💬 海外社交",
+    "probe.llama.com": "🤖 AI",
     "probe.lmstudio.ai": "🤖 AI",
     "probe.lnstagram-help.com": "💬 海外社交",
     "probe.loanscan.io": "💰 加密货币",
@@ -4706,6 +4710,7 @@
     "probe.verilystudywatch.com": "🌐 Google",
     "probe.verilystudywatch.org": "🌐 Google",
     "probe.vfat.tools": "💰 加密货币",
+    "probe.vibes.ai": "🤖 AI",
     "probe.video.google.com": "📺 YouTube",
     "probe.viewbase.com": "💰 加密货币",
     "probe.viewpointsfromfacebook.com": "💬 海外社交",
@@ -5374,6 +5379,7 @@
     "verilystudywatch.com": "🌐 Google",
     "verilystudywatch.org": "🌐 Google",
     "vfat.tools": "💰 加密货币",
+    "vibes.ai": "🤖 AI",
     "video.google.com": "📺 YouTube",
     "viewbase.com": "💰 加密货币",
     "viewpointsfromfacebook.com": "💬 海外社交",
@@ -5452,6 +5458,7 @@
     "www.google.com": "🌐 Google",
     "www.jd.com": "DIRECT",
     "www.jucode.cn": "DIRECT",
+    "www.llama.com": "🤖 AI",
     "www.microsoft.com": "DIRECT",
     "www.netflix.com": "🎬 海外流媒体",
     "www.okx.com": "💰 加密货币",
@@ -5731,13 +5738,21 @@
       "🧩 自定义1"
     ]
   ],
-  "overlap_count": 528,
+  "overlap_count": 537,
   "overlap_examples": [
     {
       "domain": "ai.google.dev",
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "ai.meta.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "💬 海外社交",
         "🤖 AI"
       ]
     },
@@ -5762,6 +5777,14 @@
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "aidemos.meta.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "💬 海外社交",
         "🤖 AI"
       ]
     },
@@ -5955,22 +5978,6 @@
       "groups": [
         "🌐 Google",
         "🤖 AI"
-      ]
-    },
-    {
-      "domain": "comments.app",
-      "winner": "✈️ Telegram",
-      "groups": [
-        "✈️ Telegram",
-        "💬 海外社交"
-      ]
-    },
-    {
-      "domain": "contest.com",
-      "winner": "✈️ Telegram",
-      "groups": [
-        "✈️ Telegram",
-        "💬 海外社交"
       ]
     }
   ],

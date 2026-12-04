@@ -16,8 +16,8 @@
   {
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
-    "bytes": 4883,
-    "sha256": "ecd8fa33eeae50a8f777d2ab4cacb92ae594cb614de8e0124313775282080568",
+    "bytes": 4939,
+    "sha256": "13d8ba77bcba1ba63787e97e0068a4be6b370696a311a25a39df7d56f4db4612",
     "ok": true
   },
   {
@@ -44,8 +44,8 @@
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1579440,
-    "sha256": "dfcb778ba29186560b062544b0f34c0d1ea8d34d70ff675449df9196fd60b841",
+    "bytes": 1577785,
+    "sha256": "17036e0a236558e8748c56385bb16a24f032d49016dd64a6afd3875aa9e0ebfa",
     "ok": true
   },
   {
@@ -86,8 +86,8 @@
   {
     "name": "domain/socialmedia.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/socialmedia.list",
-    "bytes": 11767,
-    "sha256": "27f60f0db5a21cf5415f0095e352b3aa0c978a111b05c2e355c58adb06e75447",
+    "bytes": 11778,
+    "sha256": "d9f3c5fe293de2d84ca4ec4682b13c5eff115e7bc9508a786416079d44c8eb2d",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 166515,
-    "sha256": "28e255ed5685613e6f64f685f00d20cde441f90fc780e6f5cca335d7f16a0c0a",
+    "bytes": 131948,
+    "sha256": "f761768d299d96600eb8c4f6ee14507009c8831604778e2a58871f04f6168bee",
     "ok": true
   },
   {

@@ -99,8 +99,9 @@ proxy-groups:
     proxies:
       - "__PROXY_NODES__"
     url: "https://cp.cloudflare.com/generate_204"
+    expected-status: "204"
     interval: 600
-    tolerance: 80
+    tolerance: 50
     lazy: true
   - name: "🤖 AI"
     type: "select"

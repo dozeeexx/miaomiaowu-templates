@@ -26,7 +26,7 @@
 | 分组 | 默认与用途 |
 |---|---|
 | 🎯 节点选择 | 默认自动选择；也可手选实际节点 |
-| ⚡ 自动选择 | 唯一测速组；按需每 600 秒测可用性/延迟，容差 80 ms |
+| ⚡ 自动选择 | 每 600 秒按需探测，要求 HTTP 204。Mihomo 切换容差为 50 ms，减少小幅抖动时的换线 |
 | 🤖 AI、💰 加密货币、🧩 自定义1 | 默认跟随节点选择；可手动指定实际节点 |
 | 🔖 自定义2 | 默认节点选择；也可选 DIRECT 或实际节点 |
 | 🌐 Google、📺 YouTube、✈️ Telegram、💬 海外社交、🐙 GitHub、🎬 海外流媒体、🎵 TikTok、🎧 Spotify | 默认节点选择；可各自手选实际节点 |
@@ -114,7 +114,7 @@ YouTube 的通用 `gvt1.com`、`gvt2.com`、`ggpht.com` 等后缀已收窄，普
 | 顶层规则 | 44 | 37（含 Play 精确例外） |
 | 公共 MRS 文件 | 24 | 16 |
 | 公共产物（MRS + 文本） | 48 | 32 |
-| 公共 MRS 总大小 | 约 649 KiB | 约 647 KiB |
+| 公共 MRS 总大小 | 约 649 KiB | 约 596 KiB（2026-12-05 快照） |
 
 合并减少客户端下载规则集的次数、provider 管理和顶层匹配步骤；去除同集合重复项。仍追踪 24 个上游来源，来源信息没有丢失。域名与 IP 保持独立，适配 MRS 类型和 DNS 策略。
 
@@ -134,7 +134,7 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 
 ### 分类与上游来源
 
-本仓库清理、合并公共规则，再发布桌面和小火箭使用的两种格式。下表沿用 2026-10-04 核对的 Henry 分类来源，并单列 Telegram 和大陆 IP 的实际来源。
+24 份公共输入均为可检查差异的纯文本。Henry 提供 21 份业务、直连和 FCM 分类，MetaCubeX 提供 Telegram 域名及 IP，someip 提供大陆 IPv4/IPv6。仓库校验后将公共域名和 IP 分别编译为 Mihomo 的 `domain` / `ipcidr` MRS，并为小火箭生成带规则类型的 `classical` 文本。两份个人清单保留文本格式，便于直接编辑。[Mihomo 规则集合格式](https://wiki.metacubex.one/config/rule-providers/#format)
 
 表中 BM7 = [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，Meta = [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)。
 
@@ -160,6 +160,8 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 
 表中示例按前述优先级匹配。各来源的下载地址与快照校验值可在仓库内查阅，大陆 IP 的底层来源由上游构建脚本列出。[本仓库来源清单](source-manifest.json) · [someip 构建脚本](https://github.com/0x2E/someip/blob/main/build.sh)
 
+大陆 IPv6 采用上游根据公开 BGP 路由识别的地址，并包含 someip 收录的 Google 中国 IPv6。2026 年 12 月起，上游将仅在注册信息中归属中国、公开路由表未观测到宣告的地址移到另一份清单。域名仍先于大陆 IP 匹配。使用单位或校园专网时，可在客户端为确有需要的内部网段添加直连例外。[上游变更说明](https://github.com/gaoyifan/china-operator-ip/commit/74030c39ae554571790a62302d8e706cb2843d55)
+
 ## 导入与使用
 
 ### 导入与升级
@@ -174,6 +176,8 @@ Mihomo 中，下列必要接口和下载域族的 DNS 经 Google 组发出：`se
 3. 各服务选择组默认跟随“🎯 节点选择”；按需给 🤖 AI、💰 加密货币、🧩 自定义1 或其他组手动指定实际节点。
 
 模板包含 `__PROXY_NODES__` 占位符，没有真实节点，不能直接作为客户端最终配置使用。系统代理、TUN、监听端口由客户端设置；模板不强制开启。
+
+**Windows 同时开启 TUN 和系统代理**时，遵循系统代理的应用连接本机代理端口，其他被 TUN 路由接管的 TCP/UDP 流量也按同一套规则分流。客户端选「规则」模式。首次导入或清空缓存后，先选一个能访问规则仓库的节点，等 18 个规则集加载。若开启 TUN 后无法用域名访问 NAS，可在客户端把实际局域网后缀交给路由器的 DNS，地址按当前网络填写。[Clash Verge Rev 的入站说明](https://www.clashverge.dev/guide/term.html)
 
 **2026-10-04 精简版更换了 provider 名称。使用更早版本的用户需要在妙妙屋同步两份新版模板，并重新生成、刷新完整订阅；只刷新规则集不能完成升级。** 后续保留模板文件名，不按日期另建多份模板。
 
@@ -271,9 +275,9 @@ DOMAIN-SUFFIX,example.invalid
 
 更新在临时目录生成全部公共产物，先通过以下检查，再覆盖仓库文件：
 
-- 85 个重要域名的受保护分类（含 Play、FCM、APNs 和 QQ 的样例）。
+- 重要域名的受保护分类，含 Play、FCM、APNs、QQ，以及归 AI 的 Llama 主站和子域。
 - 根域、代表子域及个人/内联样例的分类回归，实际数量随规则更新。
-- 大陆 IP 的 MRS 与 classical 文本覆盖相同的 IPv4、IPv6 地址。14 个样例验证大陆公共 DNS 命中、Google 和 Telegram 专用 IP 以及台湾运营商样例均排除在大陆表外。
+- 大陆 IP 的 MRS 与 classical 文本覆盖相同的 IPv4、IPv6 地址。样例涵盖大陆公共 DNS、教育网镜像和电信 IPv6，并检查 Google、Telegram 和台湾运营商样例排除在大陆表外。
 - 新出现的跨代理分组交集类型。
 - 两份模板分组与路由一致、兜底与 FCM 策略正确、Play DNS 跟随 Google、个人 DNS 优先级，以及 Mihomo 配置检查。
 
@@ -332,6 +336,8 @@ python scripts/refresh_rules.py --accept-routing-changes # 接受已审核的上
 ## 验证与使用边界
 
 ### 当前验证记录
+
+2026-12-05，两份模板均通过 87 个受保护域名、5,686 个分类样例和 16 项大陆 IP 检查。Mihomo v1.19.34 的两节点模拟测试中，快速返回 403 的出口无法通过 204 探测。两条健康线路相差 28 ms 时保留原节点，相差 65 ms 时，50 ms 容差切到了快线，原先 80 ms 容差继续使用慢线。600 秒探测间隔保持不变。小火箭如何执行测速参数需在 iOS 上确认。
 
 2026-11-26 更换大陆 IP 源后，Mihomo v1.19.32 反解的 MRS 与小火箭文本覆盖完全一致。用 v1.19.34 隔离运行两份配置，每份均通过 170 次分流与节点切换、28 次跟随全局节点切换和 30 次 DNS 检查。大陆公共 DNS 样例直连，台湾 HiNet 与 TWNIC 的地址样例进入兜底。
 

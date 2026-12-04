@@ -43,6 +43,7 @@ for name, body in group_entries:
         assert members[0] == '🎯 节点选择', f'Service selector must default to global selection: {name}'
     if name == '⚡ 自动选择':
         assert members == ['__PROXY_NODES__'], 'Automatic selection must only include real nodes; avoid selection cycles'
+        assert '    expected-status: "204"' in body.splitlines(), 'Automatic selection must require HTTP 204 for the connectivity probe'
 routes = template_rules(files[0])
 assert routes == template_rules(files[1]), 'Template routing differs'
 assert routes[-1] == 'MATCH,🧭 兜底', 'Final fallback changed'
@@ -160,7 +161,9 @@ with tempfile.TemporaryDirectory(prefix='mmw-check-') as temp:
         mrs = list(collapse_addresses(n for n in mrs_networks if n.version == version))
         assert classical == mrs, f'cn-ip IPv{version} coverage differs between MRS and classical'
 
-    mainland = ('223.5.5.5', '119.29.29.29', '114.114.114.114', '2400:3200::1', '2402:4e00::')
+    # Include mainland access networks as well as public DNS (USTC mirror and China Telecom).
+    mainland = ('223.5.5.5', '119.29.29.29', '114.114.114.114', '2400:3200::1', '2402:4e00::',
+                '2001:da8:d800:95::110', '240e:93c:208:4::29')
     outside_mainland = ('8.8.8.8', '1.1.1.1', '2001:4860:4860::8888', '2606:4700:4700::1111',
                         '91.108.4.1', '108.177.125.188', '1.34.0.0', '168.95.1.1', '2001:de4::101')
     for expected, samples in ((True, mainland), (False, outside_mainland)):
