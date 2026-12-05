@@ -58,6 +58,7 @@ assert routes.index('RULE-SET,personal-sites,🔖 自定义2') < routes.index(pl
 play_dns = ['services.googleapis.cn', 'clientservices.googleapis.com',
             'play.googleapis.com', 'play.google.com', 'play-lh.googleusercontent.com',
             '+.xn--ngstr-lra8j.com', '+.gvt1.com']
+direct_probe_dns = ['+.msftconnecttest.com', '+.msftncsi.com', 'captive.apple.com']
 for file in files:
     text = file.read_text(encoding='utf-8')
     block = text.split('\n  nameserver-policy:\n', 1)[1].split('\nproxies:', 1)[0]
@@ -67,6 +68,18 @@ for file in files:
         assert policy, f'Missing Play DNS policy: {file.name}: {host}'
         resolvers = [json.loads(line.strip()[2:]) for line in policy.group(1).splitlines()]
         assert resolvers == ['https://1.1.1.1/dns-query#🌐 Google', 'https://8.8.8.8/dns-query#🌐 Google'], f'Play DNS must follow 🌐 Google: {file.name}: {host}'
+    for host in direct_probe_dns:
+        policy = re.search(r'^    ' + re.escape(json.dumps(host)) + r':\n((?:      - .+\n)+)', block, re.MULTILINE)
+        assert policy, f'Missing connectivity probe DNS policy: {file.name}: {host}'
+        resolvers = [json.loads(line.strip()[2:]) for line in policy.group(1).splitlines()]
+        assert resolvers == ['https://dns.alidns.com/dns-query#DIRECT', 'https://doh.pub/dns-query#DIRECT'], f'Connectivity probe DNS must stay DIRECT: {file.name}: {host}'
+
+clash_dns = (ROOT / 'templates' / 'DailyClash_v3.yaml').read_text(encoding='utf-8').split('\ndns:\n', 1)[1].split('\n  default-nameserver:\n', 1)[0]
+assert '  fake-ip-filter-mode: "rule"' in clash_dns.splitlines(), 'DailyClash_v3 must use rule fake-ip-filter-mode'
+filter_rules = [json.loads(s.strip()[2:]) for s in clash_dns.split('\n  fake-ip-filter:\n', 1)[1].splitlines() if s.strip().startswith('- ')]
+for high_rule in ('RULE-SET,polymarket,fake-ip', 'RULE-SET,personal-sites,fake-ip', 'DOMAIN,services.googleapis.cn,fake-ip'):
+    assert filter_rules.index(high_rule) < filter_rules.index('RULE-SET,domestic,real-ip'), f'Fake-IP exception must precede domestic real-ip: {high_rule}'
+assert filter_rules[-1] == 'MATCH,fake-ip', 'Fake-IP filter must end with MATCH,fake-ip'
 
 patterns = {}
 for name, _ in order:

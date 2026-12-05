@@ -337,7 +337,7 @@ python scripts/refresh_rules.py --accept-routing-changes # 接受已审核的上
 
 ### 当前验证记录
 
-2026-12-05，两份模板均通过 87 个受保护域名、5,686 个分类样例和 16 项大陆 IP 检查。Mihomo v1.19.34 的两节点模拟测试中，快速返回 403 的出口无法通过 204 探测。两条健康线路相差 28 ms 时保留原节点，相差 65 ms 时，50 ms 容差切到了快线，原先 80 ms 容差继续使用慢线。600 秒探测间隔保持不变。小火箭如何执行测速参数需在 iOS 上确认。
+2026-12-05，两份模板均通过 87 个受保护域名、5,686 个分类样例和 16 项大陆 IP 检查。桌面模板将 `fake-ip-filter` 改为规则模式，使个人集合与 `services.googleapis.cn` 在 `domestic` 返回真实 IP 之前优先分配 Fake-IP，消除 TUN 下与直连域名共用 IP 时被覆盖落入 `DIRECT` 的问题；同时为 `msftconnecttest.com`、`msftncsi.com`、`captive.apple.com` 补充国内 DoH 直连策略，避免代理离线时连通性探测返回 `SERVFAIL`。Mihomo v1.19.34 的模拟测试中，快速返回 403 的出口无法通过 204 探测；两条健康线路相差 28 ms 时保留原节点，相差 65 ms 时 50 ms 容差切到快线，原先 80 ms 容差继续使用慢线；600 秒探测间隔保持不变。小火箭兼容版保留经典 `fake-ip-filter` 列表，测速参数与 DNS 细项仍需在 iOS 真机确认。
 
 2026-11-26 更换大陆 IP 源后，Mihomo v1.19.32 反解的 MRS 与小火箭文本覆盖完全一致。用 v1.19.34 隔离运行两份配置，每份均通过 170 次分流与节点切换、28 次跟随全局节点切换和 30 次 DNS 检查。大陆公共 DNS 样例直连，台湾 HiNet 与 TWNIC 的地址样例进入兜底。
 
@@ -353,7 +353,7 @@ python scripts/refresh_rules.py --accept-routing-changes # 接受已审核的上
 
 ### DNS 与客户端边界
 
-桌面主模板让大陆集合返回真实 IP，使用国内 DoH；DIRECT 出站使用国内 DNS；节点域名独立解析。普通海外 DNS 经节点选择，AI、加密货币、自定义1、自定义2 的 DNS 使用对应策略；个人集合 DNS 优先于大陆集合。Play 的精确主机和下载域族另用 Google DNS 策略，`services.googleapis.cn` 即使命中大陆 Fake-IP 排除也使用 Google 解析。已验证对应本地 DNS 策略优先级，远程 DoH 的可达性仍需实测。
+桌面主模板通过 `fake-ip-filter-mode: "rule"` 让个人集合与 `services.googleapis.cn` 先于大陆集合获得 Fake-IP，其余大陆域名及系统连通性探测域名返回真实 IP 并走国内 DoH；DIRECT 出站使用国内 DNS；节点域名独立解析。普通海外 DNS 经节点选择，AI、加密货币、自定义1、自定义2 与 Play 域族的 `nameserver-policy` 继续指向对应分组。已验证对应本地 DNS 策略优先级与 TUN 同 IP 隔离，远程 DoH 的可达性仍需实测。
 
 系统代理不会接管所有 DNS 或应用流量。客户端覆写、TUN 设置、加速器可能改变行为；规则只能管理经过内核的连接。未知大陆域名可通过大陆 IP 补充直连，覆盖仍取决于上游数据及实际解析结果。
 

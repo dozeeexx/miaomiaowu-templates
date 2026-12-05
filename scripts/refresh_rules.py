@@ -9,6 +9,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,9 +23,16 @@ POLICY = json.loads((ROOT / 'policy.json').read_text(encoding='utf-8'))
 MANIFEST = json.loads((ROOT / 'source-manifest.json').read_text(encoding='utf-8'))
 
 def get(item):
-    request = urllib.request.Request(item['url'], headers={'User-Agent': 'mmw-v3-2026-rules/1.0'})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        data = response.read()
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(item['url'], headers={'User-Agent': 'mmw-v3-2026-rules/1.0'})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                data = response.read()
+            break
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(1 + attempt)
     if not data or b'<html' in data[:300].lower(): raise ValueError(f'Invalid source: {item["name"]}')
     values = [x.strip() for x in data.decode('utf-8-sig').splitlines() if x.strip() and not x.startswith('#')]
     if len(values) < 5: raise ValueError(f'Unexpected short source: {item["name"]}')

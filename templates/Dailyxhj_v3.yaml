@@ -79,6 +79,15 @@ dns:
     "rule-set:domestic":
       - "https://dns.alidns.com/dns-query#DIRECT"
       - "https://doh.pub/dns-query#DIRECT"
+    "+.msftconnecttest.com":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
+    "+.msftncsi.com":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
+    "captive.apple.com":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
     "rule-set:ai":
       - "https://1.1.1.1/dns-query#🤖 AI"
       - "https://8.8.8.8/dns-query#🤖 AI"

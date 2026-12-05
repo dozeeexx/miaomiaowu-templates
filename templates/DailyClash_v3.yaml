@@ -25,16 +25,21 @@ dns:
   respect-rules: false
   enhanced-mode: "fake-ip"
   fake-ip-range: "198.18.0.1/16"
+  fake-ip-filter-mode: "rule"
   fake-ip-filter:
-    - "+.lan"
-    - "+.local"
-    - "+.home.arpa"
-    - "+.internal"
-    - "localhost"
-    - "rule-set:domestic"
-    - "+.msftconnecttest.com"
-    - "+.msftncsi.com"
-    - "captive.apple.com"
+    - "DOMAIN,localhost,real-ip"
+    - "DOMAIN-SUFFIX,local,real-ip"
+    - "DOMAIN-SUFFIX,lan,real-ip"
+    - "DOMAIN-SUFFIX,home.arpa,real-ip"
+    - "DOMAIN-SUFFIX,internal,real-ip"
+    - "DOMAIN-SUFFIX,msftconnecttest.com,real-ip"
+    - "DOMAIN-SUFFIX,msftncsi.com,real-ip"
+    - "DOMAIN,captive.apple.com,real-ip"
+    - "RULE-SET,polymarket,fake-ip"
+    - "RULE-SET,personal-sites,fake-ip"
+    - "DOMAIN,services.googleapis.cn,fake-ip"
+    - "RULE-SET,domestic,real-ip"
+    - "MATCH,fake-ip"
   default-nameserver:
     - "223.5.5.5"
     - "119.29.29.29"
@@ -77,6 +82,15 @@ dns:
       - "https://1.1.1.1/dns-query#🔖 自定义2"
       - "https://8.8.8.8/dns-query#🔖 自定义2"
     "rule-set:domestic":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
+    "+.msftconnecttest.com":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
+    "+.msftncsi.com":
+      - "https://dns.alidns.com/dns-query#DIRECT"
+      - "https://doh.pub/dns-query#DIRECT"
+    "captive.apple.com":
       - "https://dns.alidns.com/dns-query#DIRECT"
       - "https://doh.pub/dns-query#DIRECT"
     "rule-set:ai":
