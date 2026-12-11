@@ -16,8 +16,8 @@
   {
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
-    "bytes": 5026,
-    "sha256": "c5241f79dd36b5029d695d016d08ac42ccb10844dbf0252fa5e1af3cb4a70a20",
+    "bytes": 5048,
+    "sha256": "29cdc3f2d72fa8663064867557a7e097c34294725aaf291b1d7502dc64f92be8",
     "ok": true
   },
   {
@@ -44,8 +44,8 @@
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1553550,
-    "sha256": "e046059b13c3b4c1da2acf852ef4b76100bd59a68ade52d371a2ec22b275ee35",
+    "bytes": 1552516,
+    "sha256": "64b0afd80c1af46cfe964fb384e79fec9a3c9009f91564545c72ec0a391e0434",
     "ok": true
   },
   {
