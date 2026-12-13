@@ -16,8 +16,8 @@
   {
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
-    "bytes": 5048,
-    "sha256": "29cdc3f2d72fa8663064867557a7e097c34294725aaf291b1d7502dc64f92be8",
+    "bytes": 5295,
+    "sha256": "f35a01c84aabddf1f85b8ce8568f08185359e29ec78e7e6904df974c09167851",
     "ok": true
   },
   {
@@ -44,8 +44,8 @@
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1551753,
-    "sha256": "0f85445cc01b9024b9be8e5f6cd2cd0abc525351d7aaef9d20c2f284bdf3794e",
+    "bytes": 1551203,
+    "sha256": "37dd45dbb92f715731d536af374b0ed31d507a482352faa27c57832b1e4f1647",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 132061,
-    "sha256": "7dedccfc9c40aea1f95474b5feb5c17f9c9a80b6febe45e4f84debe00d7ede0a",
+    "bytes": 132025,
+    "sha256": "0c8a05f00d18404c9901f10d5f55c42eef8ba971b91b7536b5d7da43fe6f8617",
     "ok": true
   },
   {

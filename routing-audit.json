@@ -58,6 +58,8 @@
     "ai.google.dev": "🤖 AI",
     "ai.meta.com": "🤖 AI",
     "ai.studio": "🤖 AI",
+    "aicode.clients.google.com": "🤖 AI",
+    "aicode.clients6.google.com": "🤖 AI",
     "aicode.googleapis.com": "🤖 AI",
     "aicoin.com": "💰 加密货币",
     "aida.googleapis.com": "🤖 AI",
@@ -69,7 +71,9 @@
     "aistudio.google.com": "🤖 AI",
     "aiv-cdn.net": "🎬 海外流媒体",
     "aiv-delivery.net": "🎬 海外流媒体",
+    "alkalicore-pa.clients.google.com": "🤖 AI",
     "alkalicore-pa.clients6.google.com": "🤖 AI",
+    "alkalimakersuite-pa.clients.google.com": "🤖 AI",
     "alkalimakersuite-pa.clients6.google.com": "🤖 AI",
     "alt1-mtalk.google.com": "🌐 Google",
     "alt8-mtalk.google.com": "🌐 Google",
@@ -97,7 +101,9 @@
     "antigravity-pa.googleapis.com": "🤖 AI",
     "antigravity-unleash.goog": "🤖 AI",
     "antigravity.google": "🤖 AI",
+    "antigravity.google.com": "🤖 AI",
     "antigravity.googleapis.com": "🤖 AI",
+    "antigravity.static.usercontent.goog": "🤖 AI",
     "antspace.dev": "🤖 AI",
     "anythingllm.com": "🤖 AI",
     "api-glb-sea.smoot.apple.com": "🤖 AI",
@@ -2360,6 +2366,7 @@
     "probe.anthropic.team": "🤖 AI",
     "probe.antigravity-unleash.goog": "🤖 AI",
     "probe.antigravity.google": "🤖 AI",
+    "probe.antigravity.google.com": "🤖 AI",
     "probe.antspace.dev": "🤖 AI",
     "probe.anythingllm.com": "🤖 AI",
     "probe.api.ai": "🌐 Google",
@@ -4422,6 +4429,7 @@
     "probe.quiksee.com": "🌐 Google",
     "probe.quiz.directory": "✈️ Telegram",
     "probe.qwen.ai": "🤖 AI",
+    "probe.qwen.com": "🤖 AI",
     "probe.qwenlm.ai": "🤖 AI",
     "probe.ramon.cash": "💰 加密货币",
     "probe.ramon.money": "💰 加密货币",
@@ -5068,6 +5076,7 @@
     "quiksee.com": "🌐 Google",
     "quiz.directory": "✈️ Telegram",
     "qwen.ai": "🤖 AI",
+    "qwen.com": "🤖 AI",
     "qwenlm.ai": "🤖 AI",
     "r1---sn-test.googlevideo.com": "📺 YouTube",
     "ramon.cash": "💰 加密货币",
@@ -5425,6 +5434,7 @@
     "web.dev": "🌐 Google",
     "web3modal.org": "💰 加密货币",
     "webappfieldguide.com": "🌐 Google",
+    "webchannel-alkalimakersuite-pa.clients.google.com": "🤖 AI",
     "webchannel-alkalimakersuite-pa.clients6.google.com": "🤖 AI",
     "webmproject.org": "🌐 Google",
     "webpkgcache.com": "🌐 Google",
@@ -5760,7 +5770,7 @@
       "🧩 自定义1"
     ]
   ],
-  "overlap_count": 537,
+  "overlap_count": 545,
   "overlap_examples": [
     {
       "domain": "ai.google.dev",
@@ -5780,6 +5790,22 @@
     },
     {
       "domain": "ai.studio",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "aicode.clients.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "aicode.clients6.google.com",
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
@@ -5827,7 +5853,23 @@
       ]
     },
     {
+      "domain": "alkalicore-pa.clients.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
       "domain": "alkalicore-pa.clients6.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "alkalimakersuite-pa.clients.google.com",
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
@@ -5867,7 +5909,23 @@
       ]
     },
     {
+      "domain": "antigravity.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
       "domain": "antigravity.googleapis.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "antigravity.static.usercontent.goog",
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
@@ -5948,54 +6006,6 @@
     },
     {
       "domain": "appsgenaiserver-pa.googleapis.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "bard.google.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "bybit-exchange.github.io",
-      "winner": "💰 加密货币",
-      "groups": [
-        "🐙 GitHub",
-        "💰 加密货币"
-      ]
-    },
-    {
-      "domain": "cdn-telegram.org",
-      "winner": "✈️ Telegram",
-      "groups": [
-        "✈️ Telegram",
-        "💬 海外社交"
-      ]
-    },
-    {
-      "domain": "clob.polymarket.com",
-      "winner": "🧩 自定义1",
-      "groups": [
-        "💰 加密货币",
-        "🧩 自定义1"
-      ]
-    },
-    {
-      "domain": "cloudaicompanion.googleapis.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "cloudcode-pa.googleapis.com",
       "winner": "🤖 AI",
       "groups": [
         "🌐 Google",
