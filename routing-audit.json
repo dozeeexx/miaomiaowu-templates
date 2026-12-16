@@ -785,6 +785,7 @@
     "doubleclick-cn.net": "🌐 Google",
     "doubleclick.cn": "DIRECT",
     "doubleclick.com": "🌐 Google",
+    "doubleclick.ne.jp": "🌐 Google",
     "doubleclick.net": "🌐 Google",
     "dovemetrics.com": "💰 加密货币",
     "dqrpb9wgowsf5.cloudfront.net": "🎬 海外流媒体",
@@ -2969,6 +2970,7 @@
     "probe.doubleclick-cn.net": "🌐 Google",
     "probe.doubleclick.cn": "DIRECT",
     "probe.doubleclick.com": "🌐 Google",
+    "probe.doubleclick.ne.jp": "🌐 Google",
     "probe.doubleclick.net": "🌐 Google",
     "probe.dovemetrics.com": "💰 加密货币",
     "probe.draftjs.org": "💬 海外社交",
@@ -4716,6 +4718,7 @@
     "probe.txcloud.net": "🌐 Google",
     "probe.txvia.com": "🌐 Google",
     "probe.typesafe.ai": "🤖 AI",
+    "probe.undetectable.ai": "🤖 AI",
     "probe.unfiltered.news": "🌐 Google",
     "probe.unisat.io": "💰 加密货币",
     "probe.uniswap.org": "💰 加密货币",
@@ -4835,6 +4838,7 @@
     "probe.youmind.site": "🤖 AI",
     "probe.youtu.be": "📺 YouTube",
     "probe.youtube": "📺 YouTube",
+    "probe.youtube-3rd-party.com": "📺 YouTube",
     "probe.youtube-nocookie.com": "📺 YouTube",
     "probe.youtube-ui.l.google.com": "📺 YouTube",
     "probe.youtube.ae": "📺 YouTube",
@@ -5385,6 +5389,7 @@
     "txcloud.net": "🌐 Google",
     "txvia.com": "🌐 Google",
     "typesafe.ai": "🤖 AI",
+    "undetectable.ai": "🤖 AI",
     "unfiltered.news": "🌐 Google",
     "unisat.io": "💰 加密货币",
     "uniswap.org": "💰 加密货币",
@@ -5533,6 +5538,7 @@
     "youmind.site": "🤖 AI",
     "youtu.be": "📺 YouTube",
     "youtube": "📺 YouTube",
+    "youtube-3rd-party.com": "📺 YouTube",
     "youtube-nocookie.com": "📺 YouTube",
     "youtube-ui.l.google.com": "📺 YouTube",
     "youtube.ae": "📺 YouTube",
@@ -5770,7 +5776,7 @@
       "🧩 自定义1"
     ]
   ],
-  "overlap_count": 545,
+  "overlap_count": 549,
   "overlap_examples": [
     {
       "domain": "ai.google.dev",

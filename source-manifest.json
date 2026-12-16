@@ -16,8 +16,8 @@
   {
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
-    "bytes": 5295,
-    "sha256": "f35a01c84aabddf1f85b8ce8568f08185359e29ec78e7e6904df974c09167851",
+    "bytes": 5313,
+    "sha256": "d8db28e1ae3457d2bbb419fcf4aefe5ad9d2f387aab10aa6a4d262e0b965cc04",
     "ok": true
   },
   {
@@ -37,22 +37,22 @@
   {
     "name": "domain/google.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/google.list",
-    "bytes": 13661,
-    "sha256": "638f04198a928f09f74b0dd5209f5d53ae71ccc908295f50ebe2e65bd05e8674",
+    "bytes": 13712,
+    "sha256": "4b87c628c7f39fbc4df430f06f80651a620c9c48a44989bffed3f37f2c7ca245",
     "ok": true
   },
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1550628,
-    "sha256": "708d714433e7e2d3f3539e8d0ba7d559719c4339068f5bce0168e73c5426952c",
+    "bytes": 1550006,
+    "sha256": "f34a8a59c52b25bda3424c3ad479c9bf9993b2a7982a209ba405f79d2b743be8",
     "ok": true
   },
   {
     "name": "domain/youtube.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/youtube.list",
-    "bytes": 2767,
-    "sha256": "847add502a311aef4a8cf2fe46c975dff09a182828142eb328dcdce8be7e825b",
+    "bytes": 2791,
+    "sha256": "c8ecedaea6b90a0ac3cab524bb81fa48ecfcb3c646093e87adb141e2673cc4ad",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 132042,
-    "sha256": "48968f2f839f7c6c870ab7bcd339f801a351ac08cb125e67b866e792431bc96e",
+    "bytes": 136422,
+    "sha256": "ef85bf6c741bfa3015c393582a7c9525c33e6974c4ae22e18dafe9b9c361f5e7",
     "ok": true
   },
   {
