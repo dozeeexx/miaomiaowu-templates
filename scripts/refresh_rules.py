@@ -47,7 +47,8 @@ def sanitize(name, values):
             reason = 'Shared CDN / infrastructure suffix is not exclusive to this service'
         elif re.fullmatch(r'execute-api\.[a-z0-9-]+\.amazonaws\.com', domain):
             reason = 'Shared regional AWS API endpoint'
-        elif domain == POLICY['attribution_marker']:
+        elif (domain.lower() == POLICY['attribution_marker'].lower()
+              or re.fullmatch(POLICY['attribution_marker_pattern'], domain.lower())):
             reason = 'Upstream attribution marker, not a service domain'
         elif line in POLICY['remove_by_set'].get(name, []):
             reason = 'Shared vendor domain has a more specific classification elsewhere'

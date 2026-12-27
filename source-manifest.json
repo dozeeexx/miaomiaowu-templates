@@ -2,8 +2,8 @@
   {
     "name": "domain/apple-cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/apple-cn.list",
-    "bytes": 4483,
-    "sha256": "77bbaad91ceb6af06c526bcedcc0aa6c6829180d2c9c03c7642f3d6bdc2b2ecd",
+    "bytes": 4444,
+    "sha256": "da67e9f7536513575cb52722017b741beafdfea78534bb09f172edc9f0b2f399",
     "ok": true
   },
   {
@@ -16,8 +16,8 @@
   {
     "name": "domain/ai.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/ai.list",
-    "bytes": 5348,
-    "sha256": "2b30cc72b721d181c7197453c7180834a83271f9a330185be38594afe35770e6",
+    "bytes": 5513,
+    "sha256": "003bdfc1a883acf2cbb4002f7eb8ade09b4b4bb2a7321a5030d2b2e217445f4e",
     "ok": true
   },
   {
@@ -30,22 +30,22 @@
   {
     "name": "domain/crypto.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/crypto.list",
-    "bytes": 6478,
-    "sha256": "676a79b5779422274e78beb606171f8432ca96398a732e274326e170b59c65cb",
+    "bytes": 6498,
+    "sha256": "079ab6d39de99178228caee972987e6dd189651b097f1dfce7160f7fe3bbcba7",
     "ok": true
   },
   {
     "name": "domain/google.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/google.list",
-    "bytes": 13712,
-    "sha256": "4b87c628c7f39fbc4df430f06f80651a620c9c48a44989bffed3f37f2c7ca245",
+    "bytes": 13721,
+    "sha256": "130f060d573bdc1cd9f44c6d71dc5c5591077e85c7027e9b27710177c051f839",
     "ok": true
   },
   {
     "name": "domain/cn.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/cn.list",
-    "bytes": 1551268,
-    "sha256": "bd4bad28ba5e4de51ab8761cb5caa611d44d66020d384a09b29be983721096e8",
+    "bytes": 1547715,
+    "sha256": "abf4de0317aca1e67b2cafaa7ba3721e0bbbf2f910f5fae36487398fd361ad90",
     "ok": true
   },
   {
@@ -65,8 +65,8 @@
   {
     "name": "domain/microsoft.list",
     "url": "https://raw.githubusercontent.com/HenryChiao/MIHOMO_YAMLS/ruleset/meta/domain/microsoft.list",
-    "bytes": 14058,
-    "sha256": "62d04cbf1855a14560b8a7f5f1268af92468ebe0e02e21011d38563b1afd3495",
+    "bytes": 14029,
+    "sha256": "979386e5313f14a47f8fe0493d026d2dd5e8f3e9361048cade9a60e7b1401b8d",
     "ok": true
   },
   {
@@ -142,8 +142,8 @@
   {
     "name": "ipcidr/cn.list",
     "url": "https://raw.githubusercontent.com/0x2E/someip/build/cidr.txt",
-    "bytes": 132057,
-    "sha256": "1a9bd6a394816968d35adfd56b4306191db271b2a437877ab981cec3dcda7d4a",
+    "bytes": 132341,
+    "sha256": "05e46912b7e4042d8594ef99ff9ff4d3db34c90312da7e244d2b12a10cb94628",
     "ok": true
   },
   {

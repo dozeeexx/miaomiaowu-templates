@@ -17,7 +17,6 @@
     "2mdn.net": "🌐 Google",
     "365huo.xyz": "💰 加密货币",
     "466453.com": "🌐 Google",
-    "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe": "DIRECT",
     "aave.com": "💰 加密货币",
     "abc-studios.com": "🎬 海外流媒体",
     "abc.com": "🎬 海外流媒体",
@@ -55,6 +54,7 @@
     "agentclientprotocol.com": "🤖 AI",
     "ai.azure.com": "🤖 AI",
     "ai.com": "🤖 AI",
+    "ai.dev": "🤖 AI",
     "ai.google.dev": "🤖 AI",
     "ai.meta.com": "🤖 AI",
     "ai.studio": "🤖 AI",
@@ -75,6 +75,8 @@
     "alkalicore-pa.clients6.google.com": "🤖 AI",
     "alkalimakersuite-pa.clients.google.com": "🤖 AI",
     "alkalimakersuite-pa.clients6.google.com": "🤖 AI",
+    "alkalimakersuiteapplets.pa.clients.google.com": "🤖 AI",
+    "alkalimakersuiteapplets.pa.clients6.google.com": "🤖 AI",
     "alt1-mtalk.google.com": "🌐 Google",
     "alt8-mtalk.google.com": "🌐 Google",
     "altcoinsbox.com": "💰 加密货币",
@@ -204,6 +206,7 @@
     "binance.vision": "💰 加密货币",
     "binanceapi.com": "💰 加密货币",
     "binancecnt.com": "💰 加密货币",
+    "binancefuture.com": "💰 加密货币",
     "binanceru.net": "💰 加密货币",
     "binancezh.be": "💰 加密货币",
     "binancezh.biz": "💰 加密货币",
@@ -345,6 +348,7 @@
     "bnbstatic.com": "💰 加密货币",
     "bntrace.com": "💰 加密货币",
     "boba.network": "💰 加密货币",
+    "bolt.new": "🤖 AI",
     "books.itunes.apple.com": "DIRECT",
     "bookstagram.com": "💬 海外社交",
     "botorch.org": "💬 海外社交",
@@ -1914,6 +1918,7 @@
     "kingstagram.com": "💬 海外社交",
     "kiro.dev": "🤖 AI",
     "klik.me": "💬 海外社交",
+    "kling.ai": "🤖 AI",
     "korbit.co.kr": "💰 加密货币",
     "kraken.com": "💰 加密货币",
     "kraken.onl": "💰 加密货币",
@@ -1971,6 +1976,9 @@
     "localhost": "DIRECT",
     "login-account.net": "💬 海外社交",
     "lookup-api.apple.com": "🍎 Apple",
+    "lovable.app": "🤖 AI",
+    "lovable.dev": "🤖 AI",
+    "lovableproject.com": "🤖 AI",
     "lovart.ai": "🤖 AI",
     "lpsnmedia.net": "🤖 AI",
     "lucasfilm.com": "🎬 海外流媒体",
@@ -2336,16 +2344,15 @@
     "probe.agentclientprotocol.com": "🤖 AI",
     "probe.ai.azure.com": "🤖 AI",
     "probe.ai.com": "🤖 AI",
+    "probe.ai.dev": "🤖 AI",
+    "probe.ai.google.dev": "🤖 AI",
     "probe.ai.meta.com": "🤖 AI",
     "probe.ai.studio": "🤖 AI",
-    "probe.aicode.googleapis.com": "🤖 AI",
     "probe.aicoin.com": "💰 加密货币",
-    "probe.aida.googleapis.com": "🤖 AI",
     "probe.aidemos.meta.com": "🤖 AI",
     "probe.aimoon.com": "💰 加密货币",
     "probe.airhorn.solutions": "💬 海外社交",
     "probe.airhornbot.com": "💬 海外社交",
-    "probe.aisandbox-pa.googleapis.com": "🤖 AI",
     "probe.aistudio.google.com": "🤖 AI",
     "probe.aiv-cdn.net": "🎬 海外流媒体",
     "probe.aiv-delivery.net": "🎬 海外流媒体",
@@ -2449,6 +2456,7 @@
     "probe.binance.vision": "💰 加密货币",
     "probe.binanceapi.com": "💰 加密货币",
     "probe.binancecnt.com": "💰 加密货币",
+    "probe.binancefuture.com": "💰 加密货币",
     "probe.binanceru.net": "💰 加密货币",
     "probe.binancezh.be": "💰 加密货币",
     "probe.binancezh.biz": "💰 加密货币",
@@ -2590,6 +2598,7 @@
     "probe.bnbstatic.com": "💰 加密货币",
     "probe.bntrace.com": "💰 加密货币",
     "probe.boba.network": "💰 加密货币",
+    "probe.bolt.new": "🤖 AI",
     "probe.bookstagram.com": "💬 海外社交",
     "probe.botorch.org": "💬 海外社交",
     "probe.braze.com": "🎬 海外流媒体",
@@ -4067,6 +4076,7 @@
     "probe.kingstagram.com": "💬 海外社交",
     "probe.kiro.dev": "🤖 AI",
     "probe.klik.me": "💬 海外社交",
+    "probe.kling.ai": "🤖 AI",
     "probe.korbit.co.kr": "💰 加密货币",
     "probe.kraken.com": "💰 加密货币",
     "probe.kraken.onl": "💰 加密货币",
@@ -4075,7 +4085,6 @@
     "probe.kurs.expert": "💰 加密货币",
     "probe.labs.google": "🤖 AI",
     "probe.labs.google.com": "🤖 AI",
-    "probe.labstailwind.pa.googleapis.com": "🤖 AI",
     "probe.lan": "DIRECT",
     "probe.langchain.com": "🤖 AI",
     "probe.lanternal.com": "🌐 Google",
@@ -4119,6 +4128,9 @@
     "probe.localbitcoins.com": "💰 加密货币",
     "probe.localbitcoinschain.com": "💰 加密货币",
     "probe.login-account.net": "💬 海外社交",
+    "probe.lovable.app": "🤖 AI",
+    "probe.lovable.dev": "🤖 AI",
+    "probe.lovableproject.com": "🤖 AI",
     "probe.lovart.ai": "🤖 AI",
     "probe.lpsnmedia.net": "🤖 AI",
     "probe.lucasfilm.com": "🎬 海外流媒体",
@@ -4459,7 +4471,6 @@
     "probe.revolv.com": "🌐 Google",
     "probe.ridepenguin.com": "🌐 Google",
     "probe.ripple.com": "💰 加密货币",
-    "probe.robinfrontend-pa.googleapis.com": "🤖 AI",
     "probe.rocksdb.com": "💬 海外社交",
     "probe.rocksdb.net": "💬 海外社交",
     "probe.rocksdb.org": "💬 海外社交",
@@ -4556,6 +4567,8 @@
     "probe.stxmosquitoproject.com": "🌐 Google",
     "probe.stxmosquitoproject.net": "🌐 Google",
     "probe.stxmosquitoproject.org": "🌐 Google",
+    "probe.suno.ai": "🤖 AI",
+    "probe.suno.com": "🤖 AI",
     "probe.sunswap.com": "💰 加密货币",
     "probe.supportfacebook.com": "💬 海外社交",
     "probe.sushi.com": "💰 加密货币",
@@ -4733,6 +4746,8 @@
     "probe.usercontent.dev": "✈️ Telegram",
     "probe.usvimosquito.com": "🌐 Google",
     "probe.usvimosquitoproject.com": "🌐 Google",
+    "probe.v0.app": "🤖 AI",
+    "probe.v0.dev": "🤖 AI",
     "probe.v16-tiktokcdn-com.akamaized.net": "🎵 TikTok",
     "probe.v8.dev": "🌐 Google",
     "probe.v8project.org": "🌐 Google",
@@ -5223,6 +5238,8 @@
     "stxmosquitoproject.com": "🌐 Google",
     "stxmosquitoproject.net": "🌐 Google",
     "stxmosquitoproject.org": "🌐 Google",
+    "suno.ai": "🤖 AI",
+    "suno.com": "🤖 AI",
     "sunswap.com": "💰 加密货币",
     "supportfacebook.com": "💬 海外社交",
     "sushi.com": "💰 加密货币",
@@ -5409,6 +5426,8 @@
     "usvimosquito.com": "🌐 Google",
     "usvimosquitoproject.com": "🌐 Google",
     "uts-api.itunes.apple.com": "DIRECT",
+    "v0.app": "🤖 AI",
+    "v0.dev": "🤖 AI",
     "v16-tiktokcdn-com.akamaized.net": "🎵 TikTok",
     "v16.tiktokcdn.com": "🎵 TikTok",
     "v8.dev": "🌐 Google",
@@ -5785,6 +5804,14 @@
   "overlap_count": 549,
   "overlap_examples": [
     {
+      "domain": "ai.dev",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
       "domain": "ai.google.dev",
       "winner": "🤖 AI",
       "groups": [
@@ -5897,6 +5924,22 @@
       ]
     },
     {
+      "domain": "alkalimakersuiteapplets.pa.clients.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
+      "domain": "alkalimakersuiteapplets.pa.clients6.google.com",
+      "winner": "🤖 AI",
+      "groups": [
+        "🌐 Google",
+        "🤖 AI"
+      ]
+    },
+    {
       "domain": "antigravity-pa.googleapis.com",
       "winner": "🤖 AI",
       "groups": [
@@ -5997,30 +6040,6 @@
       "winner": "🤖 AI",
       "groups": [
         "🍎 Apple",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "appsgenaiserver-pa.clients.google.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "appsgenaiserver-pa.clients6.google.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
-        "🤖 AI"
-      ]
-    },
-    {
-      "domain": "appsgenaiserver-pa.googleapis.com",
-      "winner": "🤖 AI",
-      "groups": [
-        "🌐 Google",
         "🤖 AI"
       ]
     }

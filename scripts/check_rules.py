@@ -81,6 +81,8 @@ for high_rule in ('RULE-SET,polymarket,fake-ip', 'RULE-SET,personal-sites,fake-i
     assert filter_rules.index(high_rule) < filter_rules.index('RULE-SET,domestic,real-ip'), f'Fake-IP exception must precede domestic real-ip: {high_rule}'
 assert filter_rules[-1] == 'MATCH,fake-ip', 'Fake-IP filter must end with MATCH,fake-ip'
 
+policy = json.loads((ROOT / 'policy.json').read_text(encoding='utf-8'))
+marker_pattern = re.compile(policy['attribution_marker_pattern'])
 patterns = {}
 for name, _ in order:
     if name.endswith('-ip'): continue
@@ -89,6 +91,8 @@ for name, _ in order:
     for rule in lines(path):
         kind, domain = rule.split(',')
         domain = domain.lower()
+        if name not in PERSONAL:
+            assert domain != policy['attribution_marker'].lower() and not marker_pattern.fullmatch(domain), f'Upstream attribution marker leaked into {name}: {rule}'
         if kind == 'DOMAIN': exact.add(domain)
         elif kind == 'DOMAIN-SUFFIX': suffix.add(domain)
         elif kind == 'DOMAIN-WILDCARD' and name not in PERSONAL: wildcard.append(domain)
